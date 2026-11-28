@@ -75,6 +75,73 @@
       margin-bottom: 0;
     }
 
+    /* FEATURED */
+    .featured {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      margin-bottom: 72px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid #ccc8c0;
+      transition: opacity .2s;
+    }
+    .featured:hover { opacity: .85; }
+    .featured-label {
+      font-size: .68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .featured-visual {
+      margin-bottom: 28px;
+      overflow: hidden;
+      border: 1px solid #d8d3ca;
+      background: #e4dfd6;
+    }
+    .featured-visual img {
+      width: 100%;
+      display: block;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .5s ease;
+    }
+    .featured:hover .featured-visual img {
+      transform: scale(1.02);
+    }
+    .featured h2 {
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      font-weight: 400;
+      letter-spacing: -.2px;
+      line-height: 1.25;
+      max-width: 720px;
+      margin-bottom: 12px;
+    }
+    .featured p {
+      font-size: .92rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      max-width: 580px;
+      margin-bottom: 18px;
+    }
+    .featured-cta {
+      font-size: .82rem;
+      font-weight: 500;
+      color: #1e1b18;
+    }
+
+    .list-heading {
+      font-size: .68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
     /* PROJECT LIST */
     .project-list {
       margin-bottom: 100px;
@@ -157,6 +224,8 @@
       .nav-links { gap: 16px; flex-wrap: wrap; padding-top: 0; }
       .intro { padding: 16px 0 40px; }
       .intro p { font-size: .86rem; }
+      .featured { margin-bottom: 48px; padding-bottom: 40px; }
+      .featured-visual img { max-height: 260px; }
       .row-icon { display: none; }
       .row-num { width: 44px; font-size: .9rem; }
       .row-title { font-size: 1rem; }
@@ -187,55 +256,66 @@
       <p>Currently: Senior Product Design Lead at monday.com, exploring and building agentic product experiences.</p>
     </div>
 
+    <a class="featured" href="project-wix.html">
+      <p class="featured-label">Featured case study</p>
+      <div class="featured-visual">
+        <img src="wix_cover.png" alt="Wix business templates across real estate, events, tech and more"/>
+      </div>
+      <h2>Building a template ecosystem that drives business growth</h2>
+      <p>How we evolved Wix's business templates into a scalable product category, combining visual quality, customer needs and commercial opportunity.</p>
+      <span class="featured-cta">View case study →</span>
+    </a>
+
+    <p class="list-heading">Selected work</p>
     <div class="project-list">
+
+      <a class="project-row" href="project-wix.html">
+        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
+        <span class="row-num">[01]</span>
+        <span class="row-title">Wix: Business Templates</span>
+        <span class="row-tags">[Design Direction, Content Strategy]</span>
+      </a>
 
       <a class="project-row" href="project-honeybook-ai.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[01]</span>
+        <span class="row-num">[02]</span>
         <span class="row-title">HoneyBook: AI Onboarding Assistant</span>
         <span class="row-tags">[Product Design, AI]</span>
       </a>
 
       <a class="project-row" href="project-honeybook-improvements.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[02]</span>
+        <span class="row-num">[03]</span>
         <span class="row-title">HoneyBook: Onboarding Optimizations</span>
         <span class="row-tags">[Product Design, Growth]</span>
       </a>
 
       <a class="project-row" href="project-honeybook-messaging.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[03]</span>
+        <span class="row-num">[04]</span>
         <span class="row-title">HoneyBook: Homepage Messaging</span>
         <span class="row-tags">[Marketing Design, Brand Strategy]</span>
       </a>
 
       <a class="project-row" href="project-novi.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[04]</span>
+        <span class="row-num">[05]</span>
         <span class="row-title">Meta: Novi Care</span>
         <span class="row-tags">[Content Design, UX Strategy]</span>
       </a>
 
       <a class="project-row" href="project-fblite.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[05]</span>
+        <span class="row-num">[06]</span>
         <span class="row-title">Meta: Facebook Lite</span>
         <span class="row-tags">[Content Design, Product Strategy]</span>
       </a>
 
       <a class="project-row" href="project-allscout.html">
         <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[06]</span>
+        <span class="row-num">[07]</span>
         <span class="row-title">AllScout: Landing Page</span>
         <span class="row-tags">[Product Design, AI]</span>
-      </a>
-
-      <a class="project-row" href="project-wix.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[07]</span>
-        <span class="row-title">Wix: Business Templates</span>
-        <span class="row-tags">[Design Direction, Content Strategy]</span>
       </a>
 
       <a class="project-row" href="project-brazil.html">

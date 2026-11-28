@@ -4,42 +4,384 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Wix: Business Templates — Jessica Weitzman</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'DM Sans', sans-serif; background: #eee9e1; color: #111; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 0 48px; }
-    nav { padding: 32px 0 28px; display: flex; justify-content: space-between; align-items: center; }
-    .nav-name { font-size: .95rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: #1e1b18; text-decoration: none; }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a { font-size: .78rem; color: #5a5650; text-decoration: none; transition: color .15s; }
-    .nav-links a:hover { color: #111; }
-    .back { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: #5a5650; text-decoration: none; margin-bottom: 48px; transition: color .15s; }
-    .back:hover { color: #111; }
-    .project-label { font-size: .68rem; color: #5a5650; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 14px; }
-    h1 { font-family: 'DM Sans', sans-serif; font-size: 2.2rem; font-weight: 400; letter-spacing: -.3px; margin-bottom: 10px; }
-    .project-meta { font-size: .78rem; color: #5a5650; font-weight: 300; margin-bottom: 48px; }
-    .body-text { font-size: .9rem; line-height: 1.85; color: #444; font-weight: 300; margin-bottom: 32px; max-width: 640px; }
-    .tgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 32px; }
-    .tgrid img { width: 100%; border-radius: 4px; border: 1px solid #eee; display: block; }
-    .note { font-size: .85rem; line-height: 1.8; color: #666; font-weight: 300; background: #f7f7f7; border-radius: 6px; padding: 20px 22px; margin-bottom: 80px; }
-    .note strong { font-weight: 500; color: #333; }
-    footer { padding: 24px 0; border-top: 1px solid #e8e8e8; font-size: .72rem; color: #bbb; display: flex; justify-content: space-between; }
-    footer a { color: #5a5650; text-decoration: none; }
-    footer a:hover { color: #111; }
 
-    /* Project nav */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #eee9e1;
+      color: #1e1b18;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    nav {
+      padding: 32px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-size: .95rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1e1b18;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: #1e1b18; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color .15s;
+    }
+    .back:hover { color: #1e1b18; }
+
+    /* HERO */
+    .hero {
+      padding-bottom: 56px;
+      max-width: 780px;
+      animation: fadeUp .7s ease both;
+    }
+    .eyebrow {
+      font-size: .68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: -.4px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero-lede {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      max-width: 640px;
+    }
+    .hero-meta {
+      margin-top: 28px;
+      font-size: .78rem;
+      color: #5a5650;
+      font-weight: 300;
+    }
+
+    .hero-visual {
+      width: 100%;
+      overflow: hidden;
+      animation: fadeUp .8s ease .1s both;
+      border-top: 1px solid #d8d3ca;
+      border-bottom: 1px solid #d8d3ca;
+      background: #e4dfd6;
+    }
+    .hero-visual img {
+      width: 100%;
+      display: block;
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 88px 0 0;
+      animation: fadeUp .7s ease both;
+    }
+    .section-num {
+      font-size: .72rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .section h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 400;
+      letter-spacing: -.2px;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .prose {
+      max-width: 640px;
+    }
+    .prose p, .prose li {
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: #3a3632;
+    }
+    .prose p { margin-bottom: 1em; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .prose li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .prose li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e1b18;
+    }
+
+    .strategy-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 28px;
+      margin-top: 36px;
+      max-width: 900px;
+    }
+    .strategy-step {
+      padding: 22px 0;
+      border-top: 1px solid #ccc8c0;
+    }
+    .strategy-step strong {
+      display: block;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .3px;
+      margin-bottom: 8px;
+    }
+    .strategy-step p {
+      font-size: .9rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+    }
+
+    /* DESIGN — visual */
+    .design-block {
+      margin-top: 48px;
+    }
+    .design-block + .design-block {
+      margin-top: 64px;
+    }
+    .design-label {
+      font-size: .72rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .design-title {
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+      max-width: 520px;
+    }
+    .design-copy {
+      font-size: .9rem;
+      line-height: 1.75;
+      font-weight: 300;
+      color: #3a3632;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ba-item figcaption {
+      margin-top: 10px;
+      font-size: .78rem;
+      color: #5a5650;
+      line-height: 1.5;
+    }
+    .ba-item img {
+      width: 100%;
+      display: block;
+      border: 1px solid #d8d3ca;
+      background: #e4dfd6;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .category-grid figure {
+      margin: 0;
+    }
+    .category-grid img {
+      width: 100%;
+      display: block;
+      border: 1px solid #d8d3ca;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: top center;
+      background: #e4dfd6;
+    }
+    .category-grid figcaption {
+      margin-top: 10px;
+      font-size: .78rem;
+      line-height: 1.45;
+      color: #5a5650;
+    }
+    .category-grid figcaption strong {
+      display: block;
+      color: #1e1b18;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 8px;
+      padding-top: 28px;
+      border-top: 1px solid #ccc8c0;
+    }
+    .principle h4 {
+      font-size: .92rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .principle p {
+      font-size: .86rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+    }
+
+    .need-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .need-row.reverse {
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .need-row.reverse .need-copy { order: 2; }
+    .need-row img {
+      width: 100%;
+      display: block;
+      border: 1px solid #d8d3ca;
+    }
+    .need-copy h4 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .need-copy p {
+      font-size: .9rem;
+      line-height: 1.75;
+      font-weight: 300;
+      color: #3a3632;
+    }
+
+    /* IMPACT */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 12px;
+      max-width: 860px;
+    }
+    .impact-stat {
+      padding: 32px 0 28px;
+      border-top: 1px solid #ccc8c0;
+    }
+    .impact-stat .num {
+      font-size: clamp(3rem, 6vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: -.5px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .impact-stat h3 {
+      font-size: .95rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .impact-stat p {
+      font-size: .88rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      max-width: 340px;
+    }
+    .impact-note {
+      margin-top: 28px;
+      font-size: .8rem;
+      line-height: 1.65;
+      color: #5a5650;
+      font-weight: 300;
+      max-width: 640px;
+      font-style: italic;
+    }
+
+    /* ROLE */
+    .role-list {
+      list-style: none;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 8px;
+    }
+    .role-list li {
+      font-size: .95rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      padding: 18px 0;
+      border-top: 1px solid #ccc8c0;
+    }
+    .role-list li:last-child {
+      border-bottom: 1px solid #ccc8c0;
+    }
+
+    /* NAV / FOOTER */
     .proj-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 40px 0 48px;
+      padding: 48px 0;
       border-top: 1px solid #ccc8c0;
-      margin-top: 0;
+      margin-top: 96px;
     }
     .proj-nav a {
       font-size: .82rem;
-      color: #888;
+      color: #5a5650;
       text-decoration: none;
       display: flex;
       flex-direction: column;
@@ -48,24 +390,50 @@
       max-width: 40%;
     }
     .proj-nav a:hover { color: #1e1b18; }
-    .proj-nav .nav-dir { font-size: .65rem; text-transform: uppercase; letter-spacing: 1.2px; color: #bbb; }
-    .proj-nav a:hover .nav-dir { color: #888; }
-    .proj-nav .nav-title { font-size: .88rem; }
+    .proj-nav .nav-dir {
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #9a958e;
+    }
     .proj-nav .next { text-align: right; margin-left: auto; }
-    .proj-nav .spacer { flex: 1; }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #ccc8c0;
+      font-size: .72rem;
+      color: #9a958e;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer a { color: #5a5650; text-decoration: none; }
+    footer a:hover { color: #1e1b18; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 800px) {
+      .strategy-steps,
+      .ba-grid,
+      .principles,
+      .impact-grid,
+      .need-row,
+      .need-row.reverse { grid-template-columns: 1fr; }
+      .need-row.reverse .need-copy { order: 0; }
+      .category-grid { grid-template-columns: 1fr 1fr; }
+    }
 
     @media (max-width: 640px) {
       .wrap { padding: 0 24px; }
       nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 0 20px; }
-      .nav-name { font-size: 1.1rem; }
-      .nav-links { gap: 16px; flex-wrap: wrap; }
-      h1 { font-size: 1.6rem; }
-      .screens { grid-template-columns: 1fr; }
-      .tgrid { grid-template-columns: 1fr 1fr; }
-      .img-grid { grid-template-columns: 1fr; }
-      .proj-nav { flex-direction: column; gap: 20px; padding: 28px 0 36px; }
-      .proj-nav .next { text-align: left; margin-left: 0; }
-      .proj-nav .spacer { display: none; }
+      .hero-visual img { max-height: 280px; }
+      .section { padding: 64px 0 0; }
+      .category-grid { grid-template-columns: 1fr; }
+      .proj-nav { flex-direction: column; gap: 20px; align-items: flex-start; }
+      .proj-nav .next { text-align: left; margin-left: 0; max-width: 100%; }
+      .proj-nav a { max-width: 100%; }
       footer { flex-direction: column; gap: 6px; }
     }
   </style>
@@ -82,32 +450,207 @@
 
     <a class="back" href="index.html">← Back</a>
 
-    <p class="project-label">Wix.com &nbsp;/&nbsp; 2013–18</p>
-    <h1>Wix: Business Templates</h1>
-    <p class="project-meta">Design &amp; Content Manager &nbsp;·&nbsp; Design Direction, Content Strategy</p>
+    <header class="hero">
+      <p class="eyebrow">Featured · Wix.com · 2013–18</p>
+      <h1>Building a template ecosystem that drives business growth</h1>
+      <p class="hero-lede">How we evolved Wix's business templates into a scalable product category, combining visual quality, customer needs and commercial opportunity.</p>
+      <p class="hero-meta">Design Manager · Design Direction, Content Strategy</p>
+    </header>
+  </div>
 
-    <p class="body-text">Oversaw the creation of Wix's entire business template library — the highest performing category on the platform, responsible for 30% of total template revenue. I directed a team of graphic designers across the full production process, from research and mood boarding through to launch, ensuring every template was not just visually strong but genuinely intuitive to use as a real business website.</p>
+  <div class="hero-visual">
+    <img src="wix_cover.png" alt="Grid of Wix business templates across real estate, events, tech and coming soon pages"/>
+  </div>
 
-    <div class="tgrid">
-      <img src="wix_04.png" alt="Real estate"/>
-      <img src="wix_08.png" alt="Conference"/>
-      <img src="wix_06.png" alt="Wedding"/>
-      <img src="wix_09.png" alt="Belle Weddings"/>
-      <img src="wix_07.png" alt="Events"/>
-      <img src="wix_05.png" alt="Tech"/>
-      <img src="wix_01.png" alt="Marketing"/>
-      <img src="wix_03.png" alt="Coming soon"/>
-      <img src="wix_02.png" alt="Under construction"/>
-    </div>
+  <div class="wrap">
 
-    <div class="note"><strong>Highlight —</strong> Identified a gap in the market and created an entirely new Events category from scratch. It became Wix's second best performing template category, driving significant new revenue and expanding the platform's reach into the events industry.</div>
+    <!-- 01 -->
+    <section class="section" id="opportunity">
+      <p class="section-num">01 — The opportunity</p>
+      <h2>High performers with almost no ownership — and almost no variation</h2>
+      <div class="prose">
+        <p>Business templates were already strong performers on Wix, but the category lacked dedicated ownership. For many professions, there was effectively one template — one look, one layout, one path.</p>
+        <ul>
+          <li>No clear ownership of the business template category as a product</li>
+          <li>Limited variation within each profession — customers had little to choose from</li>
+          <li>A clear opportunity to offer more styles and layouts, and capture more users</li>
+          <li>Room to turn a content library into a scalable, commercially meaningful product category</li>
+        </ul>
+      </div>
+    </section>
 
+    <!-- 02 -->
+    <section class="section" id="strategy">
+      <p class="section-num">02 — The strategy</p>
+      <h2>Start with what works, then expand with research and product partnerships</h2>
+      <div class="prose">
+        <p>We used performance data to identify the templates that already converted, then systematically expanded the category — cloning winning structures and evolving them with new layouts, styles and imagery.</p>
+      </div>
+      <div class="strategy-steps">
+        <div class="strategy-step">
+          <strong>01 · Follow the data</strong>
+          <p>Mapped best-performing templates to understand which professions, layouts and visual patterns drove results.</p>
+        </div>
+        <div class="strategy-step">
+          <strong>02 · Clone and differentiate</strong>
+          <p>Built new variations from proven templates — new layouts, styles and image systems — to multiply choice without losing what worked.</p>
+        </div>
+        <div class="strategy-step">
+          <strong>03 · Validate with users</strong>
+          <p>Once sales signal confirmed the approach, we ran further research to uncover remaining gaps by profession and use case.</p>
+        </div>
+        <div class="strategy-step">
+          <strong>04 · Integrate product value</strong>
+          <p>Partnered with other product teams to embed popular widgets that improved conversion and made templates more useful out of the box.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section" id="design">
+      <p class="section-num">03 — The design</p>
+      <h2>From a thin library to a visually distinct, category-led ecosystem</h2>
+      <div class="prose">
+        <p>Design was the growth lever. Each template had to look like a real business website — not a placeholder — while still being easy to customize. Visual differentiation by industry was intentional: mood, typography, photography and UI patterns shifted with customer needs.</p>
+      </div>
+
+      <div class="design-block">
+        <p class="design-label">Template library</p>
+        <h3 class="design-title">Expanding choice within high-intent categories</h3>
+        <p class="design-copy">Instead of one template per profession, we built ranges — multiple visual directions for the same business type — so customers could find a starting point that already felt like their brand.</p>
+        <figure class="ba-item" style="margin: 0;">
+          <img src="wix_library_consultant.jpg" alt="Wix consultant template search results showing varied layouts across soft, editorial, bold and modern styles"/>
+          <figcaption>Consulting — soft, editorial, bold and modern directions side by side, giving customers real choice within one category.</figcaption>
+        </figure>
+        <figure class="ba-item" style="margin: 28px 0 0;">
+          <img src="wix_library_marketing.jpg" alt="Wix Marketing and Advertising template gallery with multiple visual styles"/>
+          <figcaption>Marketing &amp; Advertising — multiple styles for the same profession, from epic dark themes to bright, playful layouts.</figcaption>
+        </figure>
+      </div>
+
+      <div class="design-block">
+        <p class="design-label">Business categories</p>
+        <h3 class="design-title">Templates tuned to different business contexts</h3>
+        <p class="design-copy">Each category needed its own visual language — luxury real estate vs. atmospheric events vs. high-contrast tech — while sharing the same underlying standards for hierarchy, CTA clarity and editability.</p>
+        <div class="category-grid">
+          <figure>
+            <img src="wix_04.png" alt="Royal Oaks real estate template with lead capture form"/>
+            <figcaption><strong>Real estate</strong> Lead capture sits in the hero — the business goal is visible before the story unfolds.</figcaption>
+          </figure>
+          <figure>
+            <img src="wix_08.png" alt="Horizon Conference business innovation template"/>
+            <figcaption><strong>Conferences</strong> Dark, high-authority typography signals credibility for professional audiences.</figcaption>
+          </figure>
+          <figure>
+            <img src="wix_07.png" alt="Twilight Events template with atmospheric outdoor venue photography"/>
+            <figcaption><strong>Events</strong> Mood-led photography and restrained UI let the experience sell the service.</figcaption>
+          </figure>
+          <figure>
+            <img src="wix_09.png" alt="Belle Weddings template with warm tablescape photography"/>
+            <figcaption><strong>Weddings</strong> Warm, intimate imagery and softer type for trust-driven service businesses.</figcaption>
+          </figure>
+          <figure>
+            <img src="wix_05.png" alt="DATO tech template with bold yellow typography"/>
+            <figcaption><strong>Tech / data</strong> Bold contrast and geometry for product-led brands that need punch.</figcaption>
+          </figure>
+          <figure>
+            <img src="wix_01.png" alt="Marketing Inc coming soon landing page"/>
+            <figcaption><strong>Launch pages</strong> Focused coming-soon patterns for businesses still building presence.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="design-block">
+        <p class="design-label">Design principles</p>
+        <h3 class="design-title">How we made templates feel premium and usable</h3>
+        <div class="principles">
+          <div class="principle">
+            <h4>Profession-first visuals</h4>
+            <p>Photography, color and type were chosen to match how each industry already presents itself — so templates felt credible on first glance.</p>
+          </div>
+          <div class="principle">
+            <h4>Business action in the hero</h4>
+            <p>CTAs, contact forms and booking patterns were designed into the top of the page, not buried — templates had to convert, not just impress.</p>
+          </div>
+          <div class="principle">
+            <h4>Editable without breaking</h4>
+            <p>Layouts were structured so customers could swap content and imagery while keeping hierarchy, spacing and polish intact.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="design-block">
+        <p class="design-label">Customer needs</p>
+        <h3 class="design-title">Different jobs for different businesses</h3>
+
+        <div class="need-row" style="margin-bottom: 48px;">
+          <img src="wix_04.png" alt="Real estate template lead form over luxury condo photography"/>
+          <div class="need-copy">
+            <h4>Capture demand</h4>
+            <p>For real estate and service businesses, the primary job was lead generation. Forms, phone numbers and clear offers lived in the hero so the template worked as a sales tool from day one.</p>
+          </div>
+        </div>
+
+        <div class="need-row reverse" style="margin-bottom: 48px;">
+          <div class="need-copy">
+            <h4>Sell an experience</h4>
+            <p>For events and weddings, emotion came first. Large atmospheric photography and quieter UI helped vendors communicate atmosphere — the reason customers hire them — before details and packages.</p>
+          </div>
+          <img src="wix_07.png" alt="Events template with evening tent venue and discovery call CTA"/>
+        </div>
+
+        <div class="need-row">
+          <img src="wix_events_sections.jpg" alt="Wix Events section layouts inside the editor"/>
+          <div class="need-copy">
+            <h4>Connect templates to product</h4>
+            <p>We worked with product teams to bring popular widgets — including Events layouts — into the template experience, so sites weren't just beautiful starting points; they were wired for real business workflows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="section" id="impact">
+      <p class="section-num">04 — The impact</p>
+      <h2>A category that became commercially meaningful</h2>
+      <div class="impact-grid">
+        <div class="impact-stat">
+          <div class="num">30%</div>
+          <h3>Of total Wix template revenue</h3>
+          <p>The business template category accounted for approximately 30% of total template revenue.</p>
+        </div>
+        <div class="impact-stat">
+          <div class="num">#2</div>
+          <h3>Events became the second-best-performing category</h3>
+          <p>Identifying and creating the Events category helped establish a significant new product opportunity.</p>
+        </div>
+      </div>
+      <p class="impact-note">Figures from portfolio materials discussed — verify exact measurement period and attribution before publishing externally.</p>
+    </section>
+
+    <!-- 05 -->
+    <section class="section" id="role">
+      <p class="section-num">05 — My role</p>
+      <h2>Design leadership at the intersection of craft and growth</h2>
+      <ul class="role-list">
+        <li>Set the design direction for the business template ecosystem</li>
+        <li>Defined the visual approach and experience standards across categories</li>
+        <li>Worked with Product and design partners to deliver the strategy</li>
+        <li>Connected customer needs with commercial opportunities — including identifying and building out Events as a new category</li>
+      </ul>
+    </section>
 
     <div class="proj-nav">
-      <a href="project-allscout.html" class="prev"><span class="nav-dir">← Previous</span><span class="nav-title">AllScout: Landing Page</span></a>
-      
-      <a href="project-brazil.html" class="next"><span class="nav-dir">Next →</span><span class="nav-title">Wix: Localisation</span></a>
+      <a href="project-allscout.html" class="prev">
+        <span class="nav-dir">← Previous</span>
+        <span class="nav-title">AllScout: Landing Page</span>
+      </a>
+      <a href="project-brazil.html" class="next">
+        <span class="nav-dir">Next →</span>
+        <span class="nav-title">Wix: Localisation</span>
+      </a>
     </div>
+
     <footer>
       <span>Jessica Weitzman &copy; 2025</span>
       <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
