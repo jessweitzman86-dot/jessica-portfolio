@@ -26,7 +26,14 @@
       padding: 36px 0 32px;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 32px;
+    }
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 520px;
     }
     .nav-name {
       font-family: 'DM Sans', sans-serif;
@@ -37,10 +44,16 @@
       color: #1e1b18;
       text-decoration: none;
     }
-    .nav-links { display: flex; gap: 28px; }
+    .nav-subtitle {
+      font-size: .95rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: #1e1b18;
+    }
+    .nav-links { display: flex; gap: 28px; flex-shrink: 0; padding-top: 6px; }
     .nav-links a {
       font-size: .75rem;
-      color: #999;
+      color: #5a5650;
       text-decoration: none;
       transition: color .15s;
     }
@@ -48,14 +61,18 @@
 
     /* INTRO */
     .intro {
-      padding: 60px 0 72px;
-      max-width: 520px;
+      padding: 20px 0 72px;
+      max-width: 640px;
     }
     .intro p {
       font-size: .92rem;
       line-height: 1.85;
       color: #1e1b18;
       font-weight: 300;
+      margin-bottom: 1.1em;
+    }
+    .intro p:last-child {
+      margin-bottom: 0;
     }
 
     /* PROJECT LIST */
@@ -136,8 +153,9 @@
       .wrap { padding: 0 24px; }
       nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 0 20px; }
       .nav-name { font-size: 1.1rem; }
-      .nav-links { gap: 16px; flex-wrap: wrap; }
-      .intro { padding: 36px 0 40px; }
+      .nav-subtitle { font-size: .88rem; }
+      .nav-links { gap: 16px; flex-wrap: wrap; padding-top: 0; }
+      .intro { padding: 16px 0 40px; }
       .intro p { font-size: .86rem; }
       .row-icon { display: none; }
       .row-num { width: 44px; font-size: .9rem; }
@@ -152,15 +170,21 @@
 
   <div class="wrap">
     <nav>
-      <a class="nav-name" href="index.html">Jessica Weitzman</a>
+      <div class="nav-brand">
+        <a class="nav-name" href="index.html">Jessica Weitzman</a>
+        <p class="nav-subtitle">Design leader building exceptional products, teams and experiences.</p>
+      </div>
       <div class="nav-links">
-        <a href="Jessica_Weitzman_Resume.html">Resume</a>
+        <a href="Jessica_Weitzman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
       </div>
     </nav>
 
     <div class="intro">
-      <p>Design leader with 12+ years building and scaling multi-disciplinary teams across consumer mobile, AI-driven products, and large-scale digital ecosystems. Currently Design Director at HoneyBook, previously at Meta and Wix.</p>
+      <p>I bring together product design, content strategy and AI to solve complex problems and create experiences people love.</p>
+      <p>Over 15 years, I've built and led design teams and shaped products at Meta, Wix, HoneyBook and monday.com — spanning global consumer platforms, B2B SaaS, financial products and emerging AI experiences.</p>
+      <p>My work sits at the intersection of product strategy, design craft and technology. I believe great design leadership means setting a clear direction, raising the quality bar and empowering teams to turn ambitious ideas into meaningful customer experiences.</p>
+      <p>Currently: Senior Product Design Lead at monday.com, exploring and building agentic product experiences.</p>
     </div>
 
     <div class="project-list">
