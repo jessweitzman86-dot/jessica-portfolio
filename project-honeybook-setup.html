@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HoneyBook: Setup Guide — Jessica Weitzman</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #eee9e1;
+      color: #1e1b18;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    nav {
+      padding: 32px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-size: .95rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1e1b18;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: #1e1b18; }
+
+    .back {
+      display: inline-flex;
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color .15s;
+    }
+    .back:hover { color: #1e1b18; }
+
+    .hero {
+      max-width: 760px;
+      padding-bottom: 56px;
+    }
+    .eyebrow {
+      font-size: .68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: #3a3632;
+      margin-bottom: 18px;
+    }
+    .hero-meta {
+      font-size: .78rem;
+      color: #5a5650;
+      font-weight: 300;
+    }
+
+    .section {
+      padding: 72px 0 0;
+      border-top: 1px solid #ccc8c0;
+      margin-top: 72px;
+    }
+    .section:first-of-type {
+      border-top: none;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #5a5650;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+    .prose {
+      max-width: 640px;
+    }
+    .prose p {
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: #3a3632;
+      margin-bottom: 1.1em;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 32px 0 0;
+      max-width: 640px;
+    }
+    .stat .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat p {
+      font-size: .82rem;
+      line-height: 1.5;
+      color: #5a5650;
+      font-weight: 300;
+      max-width: 180px;
+    }
+
+    .visual-block {
+      margin-top: 36px;
+    }
+    .visual-frame {
+      position: relative;
+      border: 1px solid #d8d3ca;
+      background: #e4dfd6;
+      overflow: hidden;
+    }
+    .visual-frame img {
+      width: 100%;
+      display: block;
+    }
+    .visual-caption {
+      margin-top: 12px;
+      font-size: .8rem;
+      line-height: 1.5;
+      color: #5a5650;
+      max-width: 560px;
+    }
+
+    .callout {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #1e1b18;
+      color: #eee9e1;
+      padding: 14px 18px;
+      max-width: 180px;
+      z-index: 2;
+    }
+    .callout .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .callout p {
+      font-size: .72rem;
+      line-height: 1.4;
+      font-weight: 300;
+      opacity: .9;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 36px;
+    }
+    .metric-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+    .metric-card {
+      padding: 24px 22px;
+      border-top: 1px solid #ccc8c0;
+      border-bottom: 1px solid #ccc8c0;
+      background: rgba(255,255,255,.28);
+    }
+    .metric-card + .metric-card {
+      border-top: none;
+      margin-top: -16px;
+      padding-top: 0;
+    }
+    .metric-card .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+    .metric-card p {
+      font-size: .85rem;
+      line-height: 1.55;
+      color: #3a3632;
+      font-weight: 300;
+    }
+
+    /* Learning — designed, not a screenshot */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0 24px;
+      max-width: 860px;
+    }
+    .learning-card {
+      padding: 24px 22px;
+      background: rgba(255,255,255,.35);
+      border: 1px solid #d8d3ca;
+    }
+    .learning-card h3 {
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .learning-card .sample {
+      font-size: .75rem;
+      color: #5a5650;
+      margin-bottom: 14px;
+    }
+    .learning-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .learning-card li {
+      font-size: .88rem;
+      line-height: 1.55;
+      font-weight: 300;
+      color: #3a3632;
+      padding-left: 14px;
+      position: relative;
+    }
+    .learning-card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .55em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1e1b18;
+    }
+    .takeaway-banner {
+      max-width: 860px;
+      padding: 20px 22px;
+      background: #e8d9a8;
+      border: 1px solid #d4c48a;
+      font-size: .92rem;
+      line-height: 1.65;
+      color: #1e1b18;
+    }
+    .takeaway-banner strong {
+      font-weight: 600;
+    }
+
+    .role-list {
+      list-style: none;
+      max-width: 640px;
+      margin-top: 8px;
+    }
+    .role-list li {
+      font-size: .95rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      padding: 16px 0;
+      border-top: 1px solid #ccc8c0;
+    }
+    .role-list li:last-child { border-bottom: 1px solid #ccc8c0; }
+
+    .closing {
+      max-width: 640px;
+      margin-top: 8px;
+      padding: 28px 0 0;
+      font-size: 1.1rem;
+      line-height: 1.65;
+      font-weight: 400;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: -.01em;
+    }
+
+    .proj-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 48px 0;
+      border-top: 1px solid #ccc8c0;
+      margin-top: 96px;
+    }
+    .proj-nav a {
+      font-size: .82rem;
+      color: #5a5650;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: color .15s;
+      max-width: 40%;
+    }
+    .proj-nav a:hover { color: #1e1b18; }
+    .proj-nav .nav-dir {
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #9a958e;
+    }
+    .proj-nav .next { text-align: right; margin-left: auto; }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #ccc8c0;
+      font-size: .72rem;
+      color: #9a958e;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer a { color: #5a5650; text-decoration: none; }
+    footer a:hover { color: #1e1b18; }
+
+    @media (max-width: 800px) {
+      .split, .learning-grid { grid-template-columns: 1fr; }
+      .callout { position: static; margin: 12px; max-width: none; }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 24px; }
+      nav { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .section { padding-top: 48px; margin-top: 48px; }
+      .proj-nav { flex-direction: column; gap: 20px; align-items: flex-start; }
+      .proj-nav .next { text-align: left; margin-left: 0; max-width: 100%; }
+      .proj-nav a { max-width: 100%; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="nav-name" href="index.html">Jessica Weitzman</a>
+      <div class="nav-links">
+        <a href="Jessica_Weitzman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
+      </div>
+    </nav>
+
+    <a class="back" href="index.html">← Back</a>
+
+    <header class="hero">
+      <p class="eyebrow">HoneyBook · Setup Guide</p>
+      <h1>Designing for Clarity</h1>
+      <p class="hero-sub">The Evolution of HoneyBook's Setup Experience</p>
+      <p class="hero-meta">Design Director · Product Design, Growth, AI</p>
+    </header>
+
+    <!-- 1 Challenge -->
+    <section class="section">
+      <p class="section-label">The challenge</p>
+      <h2>Customers wanted to grow — setup didn't show them where to start</h2>
+      <div class="prose">
+        <p>New customers came to HoneyBook wanting to grow their business, book clients and get paid. But the setup experience presented them with a long, generic checklist, with little guidance on what mattered most or where to start.</p>
+        <p>Fewer than 30% returned on day two, and 94% of trial users didn't convert.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num">&lt;30%</div>
+          <p>Returned on day two</p>
+        </div>
+        <div class="stat">
+          <div class="num">94%</div>
+          <p>Of trial users didn't convert</p>
+        </div>
+      </div>
+      <div class="visual-block">
+        <div class="visual-frame">
+          <img src="hb_setup_01_original.png" alt="Original HoneyBook homepage with a long generic setup checklist and competing side panels"/>
+        </div>
+        <p class="visual-caption">Original problem — no prioritisation, no personalisation, no context, and competing UI pulling attention away from progress.</p>
+      </div>
+    </section>
+
+    <!-- 2 Evolution / first improvement -->
+    <section class="section">
+      <p class="section-label">The evolution</p>
+      <h2>From a buried checklist to a dedicated setup experience</h2>
+      <div class="prose">
+        <p>I led design direction across a series of iterations to make onboarding more relevant, focused and actionable.</p>
+        <p>We started by moving setup into a dedicated experience, improving trial-to-activation by 33%.</p>
+      </div>
+      <div class="visual-block">
+        <div class="visual-frame">
+          <div class="callout">
+            <div class="num">+33%</div>
+            <p>Trial-to-activation</p>
+          </div>
+          <img src="hb_setup_02_dedicated.jpg" alt="Dedicated HoneyBook setup experience with focused business setup steps"/>
+        </div>
+        <p class="visual-caption">First improvement — a dedicated setup page that made the path clearer and reduced competing noise.</p>
+      </div>
+    </section>
+
+    <!-- 3 AI personalization -->
+    <section class="section">
+      <p class="section-label">AI personalisation</p>
+      <h2>Recommendations based on each customer's business and goals</h2>
+      <div class="prose">
+        <p>Next, we introduced AI-personalised recommendations based on each customer's business and goals. Setup-page returns increased by 68%, and 25% of users completed their personalised setup list.</p>
+      </div>
+      <div class="split">
+        <div class="visual-frame">
+          <img src="hb_setup_03_personalized.png" alt="Personalised HoneyBook setup checklist tailored to a venue business"/>
+        </div>
+        <div class="metric-stack">
+          <div class="metric-card">
+            <div class="num">+68%</div>
+            <p>Increase in setup-page returns</p>
+          </div>
+          <div class="metric-card">
+            <div class="num">25%</div>
+            <p>Completed their personalised setup list</p>
+          </div>
+        </div>
+      </div>
+      <p class="visual-caption" style="margin-top: 12px;">Personalised setup — tasks adapted to the customer's business type, making the next steps feel relevant rather than generic.</p>
+    </section>
+
+    <!-- 4 Conceptual shift -->
+    <section class="section">
+      <p class="section-label">The conceptual shift</p>
+      <h2>From a list of actions to meaningful business outcomes</h2>
+      <div class="prose">
+        <p>We then explored organising tasks around jobs-to-be-done — shifting the experience from a list of actions to meaningful business outcomes like getting paid, managing clients and managing leads.</p>
+      </div>
+      <div class="visual-block">
+        <div class="visual-frame">
+          <img src="hb_setup_04_jtbd.png" alt="HoneyBook setup guide organised around outcomes such as Get paid and Manage your clients"/>
+        </div>
+        <p class="visual-caption">Outcome-oriented framing — grouping setup around the jobs customers were trying to accomplish.</p>
+      </div>
+    </section>
+
+    <!-- 5 Learning -->
+    <section class="section">
+      <p class="section-label">What we learned</p>
+      <h2>More sophistication wasn't necessarily better</h2>
+      <div class="prose">
+        <p>Personalisation increased engagement, but adding more structure didn't translate into stronger activation or conversion. The experiments showed us that more sophistication wasn't necessarily better.</p>
+        <p>Outcome-oriented onboarding improved clarity and mental models, but more sophisticated structures did not outperform a simpler, focused AI setup experience. While users understood the experience better conceptually, the added structure also increased cognitive overhead and slowed progress.</p>
+      </div>
+      <div class="learning-grid">
+        <div class="learning-card">
+          <h3>JTBD V1</h3>
+          <p class="sample">~3k users / variant</p>
+          <ul>
+            <li>Improved task clarity and mental models</li>
+            <li>No significant lift in activation or conversion</li>
+          </ul>
+        </div>
+        <div class="learning-card">
+          <h3>JTBD V2</h3>
+          <p class="sample">~2.4k users / variant</p>
+          <ul>
+            <li>Stronger outcome framing and progress tracking</li>
+            <li>Higher engagement did not translate into stronger conversion</li>
+          </ul>
+        </div>
+      </div>
+      <div class="takeaway-banner">
+        <strong>Key takeaway:</strong> Reducing cognitive load had greater impact than increasing onboarding sophistication.
+      </div>
+    </section>
+
+    <!-- 6 Final outcome -->
+    <section class="section">
+      <p class="section-label">Final outcome</p>
+      <h2>Balancing relevance with simplicity</h2>
+      <div class="prose">
+        <p>The final direction balanced relevant AI-generated recommendations with a simpler, more focused path to progress — keeping personalisation where it helped, and removing structure that added friction without converting.</p>
+      </div>
+      <div class="visual-block">
+        <div class="visual-frame">
+          <img src="hb_setup_04_jtbd.png" alt="HoneyBook setup guide balancing personalised relevance with a simpler outcome-focused path"/>
+        </div>
+        <p class="visual-caption">The balance — AI relevance to surface the right next step, with a simpler outcome-focused path to progress.</p>
+      </div>
+    </section>
+
+    <!-- Role -->
+    <section class="section">
+      <p class="section-label">My role</p>
+      <h2>Design leadership across the iterations</h2>
+      <ul class="role-list">
+        <li>Led design direction across the setup experience iterations</li>
+        <li>Aligned Product, Growth and Design around measurable learning</li>
+        <li>Guided the team in balancing AI experimentation with usability and simplicity</li>
+      </ul>
+      <p class="closing">The opportunity wasn't to add more AI. It was to use it thoughtfully to help customers find the right next step.</p>
+    </section>
+
+    <div class="proj-nav">
+      <a href="project-design-to-building.html" class="prev">
+        <span class="nav-dir">← Previous</span>
+        <span class="nav-title">From design to building</span>
+      </a>
+      <a href="project-honeybook-ai.html" class="next">
+        <span class="nav-dir">Next →</span>
+        <span class="nav-title">HoneyBook: AI Onboarding Assistant</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>Jessica Weitzman &copy; 2025</span>
+      <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>
