@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>From design to building — Jessica Weitzman</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #eee9e1;
+      color: #1e1b18;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+
+    nav {
+      padding: 32px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-name {
+      font-size: .95rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #1e1b18;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: #1e1b18; }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .78rem;
+      color: #5a5650;
+      text-decoration: none;
+      margin-bottom: 40px;
+      transition: color .15s;
+    }
+    .back:hover { color: #1e1b18; }
+
+    .hero {
+      padding-bottom: 8px;
+      max-width: 720px;
+      animation: fadeUp .7s ease both;
+    }
+    .eyebrow {
+      font-size: .68rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 400;
+      letter-spacing: -.4px;
+      line-height: 1.2;
+      margin-bottom: 28px;
+    }
+    .hero-lede {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      font-weight: 400;
+      color: #1e1b18;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+    .prose {
+      max-width: 640px;
+    }
+    .prose p {
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: #3a3632;
+      margin-bottom: 1.15em;
+    }
+    .prose p:last-child { margin-bottom: 0; }
+
+    .section {
+      padding: 80px 0 0;
+      animation: fadeUp .7s ease both;
+    }
+    .section-label {
+      font-size: .72rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #5a5650;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+    .section h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 400;
+      letter-spacing: -.2px;
+      margin-bottom: 36px;
+      max-width: 560px;
+    }
+
+    /* Mini case study */
+    .mini {
+      border-top: 1px solid #ccc8c0;
+      padding-top: 48px;
+    }
+    .mini-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: -.2px;
+      margin-bottom: 12px;
+      max-width: 560px;
+    }
+    .mini-sub {
+      font-size: .95rem;
+      line-height: 1.7;
+      font-weight: 300;
+      color: #3a3632;
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+
+    .visual {
+      margin: 0 0 48px;
+      border: 1px solid #d8d3ca;
+      background: #e4dfd6;
+      overflow: hidden;
+    }
+    .visual img {
+      width: 100%;
+      display: block;
+    }
+    .visual figcaption {
+      padding: 14px 16px;
+      font-size: .78rem;
+      line-height: 1.5;
+      color: #5a5650;
+      background: #e8e3da;
+      border-top: 1px solid #d8d3ca;
+    }
+
+    .block {
+      margin-bottom: 48px;
+      max-width: 640px;
+    }
+    .block h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .block p {
+      font-size: .95rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: #3a3632;
+      margin-bottom: 1em;
+    }
+    .block p:last-child { margin-bottom: 0; }
+
+    .culture {
+      margin-top: 16px;
+      padding-top: 64px;
+      border-top: 1px solid #ccc8c0;
+      max-width: 640px;
+    }
+    .culture h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: -.2px;
+      margin-bottom: 24px;
+    }
+
+    .proj-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 48px 0;
+      border-top: 1px solid #ccc8c0;
+      margin-top: 96px;
+    }
+    .proj-nav a {
+      font-size: .82rem;
+      color: #5a5650;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: color .15s;
+      max-width: 40%;
+    }
+    .proj-nav a:hover { color: #1e1b18; }
+    .proj-nav .nav-dir {
+      font-size: .65rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #9a958e;
+    }
+    .proj-nav .next { text-align: right; margin-left: auto; }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #ccc8c0;
+      font-size: .72rem;
+      color: #9a958e;
+      display: flex;
+      justify-content: space-between;
+    }
+    footer a { color: #5a5650; text-decoration: none; }
+    footer a:hover { color: #1e1b18; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 24px; }
+      nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 0 20px; }
+      .section { padding: 56px 0 0; }
+      .proj-nav { flex-direction: column; gap: 20px; align-items: flex-start; }
+      .proj-nav .next { text-align: left; margin-left: 0; max-width: 100%; }
+      .proj-nav a { max-width: 100%; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="nav-name" href="index.html">Jessica Weitzman</a>
+      <div class="nav-links">
+        <a href="Jessica_Weitzman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
+      </div>
+    </nav>
+
+    <a class="back" href="index.html">← Back</a>
+
+    <header class="hero">
+      <p class="eyebrow">monday.com · Practice</p>
+      <h1>From design to building</h1>
+      <p class="hero-lede">AI has fundamentally changed how I approach design.</p>
+      <div class="prose">
+        <p>I no longer see the boundary between designing an experience and building it as fixed. With tools like Cursor, Claude, and Lovable, I can move from an idea to a working prototype, explore interactions in code, test possibilities and bring experiences closer to production.</p>
+        <p>At monday.com, I'm actively using Cursor and Claude to write and ship code, bringing design ideas directly into working product experiences.</p>
+        <p>For me, this isn't about replacing engineering or lowering the bar for design. It's about expanding what designers can do, shortening the distance between an idea and something tangible, and creating more opportunities to explore what great products could become.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <p class="section-label">What I'm building</p>
+      <h2>Hands-on experiments in AI-enabled product design</h2>
+
+      <article class="mini">
+        <h3 class="mini-title">Building beyond the canvas</h3>
+        <p class="mini-sub">Using a live monday.com sandbox to explore, experiment and rethink product experiences</p>
+
+        <figure class="visual">
+          <img src="sidekick_sandbox.png" alt="monday.com Sidekick sandbox with AI prompt bar, action shortcuts and suggested starters"/>
+          <figcaption>Sidekick — a sandbox environment for exploring agents, boards, research, analysis and generative workflows in one place.</figcaption>
+        </figure>
+
+        <div class="block">
+          <h3>The shift</h3>
+          <p>As AI changes what's possible in product design, I'm exploring ways to move beyond static screens and prototypes. I want to understand not just how an experience looks, but how it behaves when someone actually interacts with it.</p>
+          <p>At monday.com, I've been working in a sandbox environment that gives me space to experiment with the platform and explore different ways of working with AI.</p>
+        </div>
+
+        <div class="block">
+          <h3>A space to experiment</h3>
+          <p>The Sidekick environment brings together a range of capabilities in one place: building agents, creating boards and documents, researching topics, analysing data, brainstorming ideas and generating apps and images.</p>
+          <p>Rather than treating these as isolated AI features, I'm using the environment as a space to explore how they might work together to solve real product and workflow challenges.</p>
+        </div>
+
+        <div class="block">
+          <h3>From ideas to working experiences</h3>
+          <p>The opportunity is to get closer to the actual behaviour of a product earlier in the design process.</p>
+          <p>Working in a sandbox lets me explore concepts in a more realistic environment, experiment with different approaches and investigate the edge cases that are easy to miss when working only with static designs.</p>
+          <p>It also changes my relationship with the technology. Instead of handing an idea over once the design is complete, I can use AI-assisted tools to get hands-on, test possibilities and develop a deeper understanding of what I'm designing.</p>
+        </div>
+
+        <div class="block">
+          <h3>Why it matters</h3>
+          <p>I see this as an important evolution in the role of design.</p>
+          <p>The ability to build and experiment directly makes it possible to explore more ideas, challenge assumptions earlier and make design decisions informed by how an experience actually works — not just how we imagine it will work.</p>
+          <p>I'm developing a more hands-on, AI-enabled approach to product design: one where the distance between an idea, a prototype and a working experience becomes smaller.</p>
+        </div>
+      </article>
+
+      <div class="culture">
+        <h2>Building an AI-first design culture</h2>
+        <div class="prose">
+          <p>My interest in AI extends beyond my own practice.</p>
+          <p>At HoneyBook, I helped onboard the design team to AI tools and new ways of working, encouraging designers to incorporate AI into their everyday workflows and expand their capabilities.</p>
+          <p>At monday.com, I'm continuing to explore what this shift means for design teams: how designers can become more autonomous, how we can bring ideas to life faster, and how the relationship between design and engineering evolves when more of us can build.</p>
+          <p>I believe the opportunity is not simply to make designers faster. It's to expand their ability to think, experiment and create — while maintaining the craft, judgement and quality that make great experiences distinctive.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="proj-nav">
+      <a href="project-wix.html" class="prev">
+        <span class="nav-dir">← Previous</span>
+        <span class="nav-title">Wix: Business Templates</span>
+      </a>
+      <a href="project-honeybook-ai.html" class="next">
+        <span class="nav-dir">Next →</span>
+        <span class="nav-title">HoneyBook: AI Onboarding Assistant</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>Jessica Weitzman &copy; 2025</span>
+      <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
+    </footer>
+  </div>
+</body>
+</html>

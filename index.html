@@ -4,233 +4,248 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Jessica Weitzman</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Syne:wght@500;600;700&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    :root {
+      --ink: #1e1b18;
+      --muted: #5a5650;
+      --line: #ccc8c0;
+      --paper: #eee9e1;
+    }
+
     body {
       font-family: 'DM Sans', sans-serif;
-      background: #eee9e1;
-      color: #1e1b18;
+      background: var(--paper);
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 0 64px;
+      padding: 0 56px;
     }
 
-    /* NAV */
     nav {
-      padding: 36px 0 32px;
+      padding: 28px 0 20px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 32px;
-    }
-    .nav-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 520px;
+      align-items: center;
     }
     .nav-name {
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 500;
-      letter-spacing: 1.5px;
+      font-family: 'Syne', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .06em;
       text-transform: uppercase;
-      color: #1e1b18;
+      color: var(--ink);
       text-decoration: none;
     }
-    .nav-subtitle {
-      font-size: .95rem;
-      font-weight: 500;
-      line-height: 1.45;
-      color: #1e1b18;
-    }
-    .nav-links { display: flex; gap: 28px; flex-shrink: 0; padding-top: 6px; }
+    .nav-links { display: flex; gap: 28px; }
     .nav-links a {
       font-size: .75rem;
-      color: #5a5650;
+      color: var(--muted);
       text-decoration: none;
       transition: color .15s;
     }
-    .nav-links a:hover { color: #1e1b18; }
+    .nav-links a:hover { color: var(--ink); }
 
     /* INTRO */
     .intro {
-      padding: 20px 0 72px;
+      padding: 20px 0 40px;
+      max-width: 920px;
+    }
+    .intro h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .intro-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 22px;
       max-width: 640px;
     }
-    .intro p {
-      font-size: .92rem;
-      line-height: 1.85;
-      color: #1e1b18;
+    .intro-body {
+      columns: 2;
+      column-gap: 40px;
+    }
+    .intro-body p {
+      font-size: .9rem;
+      line-height: 1.7;
       font-weight: 300;
-      margin-bottom: 1.1em;
+      margin-bottom: 1em;
+      break-inside: avoid;
     }
-    .intro p:last-child {
-      margin-bottom: 0;
-    }
+    .intro-body p:last-child { margin-bottom: 0; }
 
-    /* FEATURED */
+    /* FEATURED — side by side */
     .featured {
-      display: block;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) 1.25fr;
+      gap: 40px;
+      align-items: center;
       text-decoration: none;
       color: inherit;
       margin-bottom: 72px;
-      padding-bottom: 56px;
-      border-bottom: 1px solid #ccc8c0;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       transition: opacity .2s;
     }
-    .featured:hover { opacity: .85; }
+    .featured:hover { opacity: .9; }
+
+    .featured-info { max-width: 420px; }
+
+    .featured-visual {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      min-height: 320px;
+    }
+    .featured-visual img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid #d8d3ca;
+      background: #e4dfd6;
+      transition: opacity .2s;
+    }
+    .featured-visual img:first-child {
+      grid-row: 1 / 3;
+      min-height: 320px;
+    }
+    .featured:hover .featured-visual img { opacity: .92; }
+
     .featured-label {
       font-size: .68rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #5a5650;
-      margin-bottom: 18px;
+      color: var(--muted);
       font-weight: 500;
-    }
-    .featured-visual {
-      margin-bottom: 28px;
-      overflow: hidden;
-      border: 1px solid #d8d3ca;
-      background: #e4dfd6;
-    }
-    .featured-visual img {
-      width: 100%;
-      display: block;
-      max-height: 420px;
-      object-fit: cover;
-      object-position: center top;
-      transition: transform .5s ease;
-    }
-    .featured:hover .featured-visual img {
-      transform: scale(1.02);
+      margin-bottom: 14px;
     }
     .featured h2 {
-      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
-      font-weight: 400;
-      letter-spacing: -.2px;
-      line-height: 1.25;
-      max-width: 720px;
-      margin-bottom: 12px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
-    .featured p {
-      font-size: .92rem;
-      line-height: 1.7;
+    .featured-copy {
+      font-size: .9rem;
+      line-height: 1.65;
       font-weight: 300;
-      color: #3a3632;
-      max-width: 580px;
-      margin-bottom: 18px;
+      color: var(--muted);
+      margin-bottom: 20px;
     }
     .featured-cta {
+      display: inline-block;
       font-size: .82rem;
       font-weight: 500;
-      color: #1e1b18;
+      color: var(--ink);
+      margin-bottom: 0;
     }
 
     .list-heading {
       font-size: .68rem;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: #5a5650;
+      color: var(--muted);
       margin-bottom: 8px;
       font-weight: 500;
     }
 
-    /* PROJECT LIST */
-    .project-list {
-      margin-bottom: 100px;
-    }
+    .project-list { margin-bottom: 100px; }
 
     .project-row {
       display: flex;
       align-items: center;
       gap: 0;
       padding: 20px 0;
-      border-top: 1px solid #ccc8c0;
+      border-top: 1px solid var(--line);
       text-decoration: none;
       color: inherit;
       transition: opacity .15s;
     }
-    .project-list .project-row:last-child {
-      border-bottom: 1px solid #ccc8c0;
-    }
+    .project-list .project-row:last-child { border-bottom: 1px solid var(--line); }
     .project-row:hover { opacity: .65; }
 
-    /* Circle arrow icon */
-    .row-icon {
-      flex-shrink: 0;
-      width: 90px;
-      display: flex;
-      align-items: center;
-    }
-    .row-icon svg {
-      width: 38px;
-      height: 38px;
-    }
-
-    /* Number */
     .row-num {
       flex-shrink: 0;
-      width: 100px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1.05rem;
-      color: #1e1b18;
+      width: 72px;
+      font-size: 1rem;
+      color: var(--ink);
       font-weight: 400;
     }
-
-    /* Title */
     .row-title {
       flex: 1;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 400;
-      color: #1e1b18;
-      letter-spacing: .1px;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -.01em;
     }
-
-    /* Tags */
     .row-tags {
       flex-shrink: 0;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1.05rem;
-      color: #1e1b18;
+      font-size: .95rem;
+      color: var(--ink);
       font-weight: 400;
       text-align: right;
     }
 
-    /* FOOTER */
     footer {
       padding: 24px 0;
-      border-top: 1px solid #ccc8c0;
+      border-top: 1px solid var(--line);
       font-size: .72rem;
-      color: #aaa;
+      color: #9a958e;
       display: flex;
       justify-content: space-between;
     }
-    footer a { color: #999; text-decoration: none; }
-    footer a:hover { color: #1e1b18; }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .intro-body { columns: 1; }
+      .featured {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .featured-info { max-width: none; }
+      .featured-visual { min-height: 240px; }
+      .featured-visual img:first-child { min-height: 240px; }
+    }
 
     @media (max-width: 640px) {
       .wrap { padding: 0 24px; }
       nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 0 20px; }
-      .nav-name { font-size: 1.1rem; }
-      .nav-subtitle { font-size: .88rem; }
-      .nav-links { gap: 16px; flex-wrap: wrap; padding-top: 0; }
-      .intro { padding: 16px 0 40px; }
-      .intro p { font-size: .86rem; }
-      .featured { margin-bottom: 48px; padding-bottom: 40px; }
-      .featured-visual img { max-height: 260px; }
-      .row-icon { display: none; }
-      .row-num { width: 44px; font-size: .9rem; }
-      .row-title { font-size: 1rem; }
+      .intro { padding: 16px 0 32px; }
+      .intro-body p { font-size: .86rem; }
+      .featured { margin-bottom: 48px; padding: 28px 0; }
+      .featured-visual {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        min-height: 0;
+      }
+      .featured-visual img:first-child {
+        grid-row: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+      }
+      .featured-visual img:nth-child(n+2) { display: none; }
       .row-tags { display: none; }
-      .project-row { gap: 10px; padding: 16px 0; margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+      .row-num { width: 44px; font-size: .9rem; }
+      .row-title { font-size: 1.05rem; }
       footer { flex-direction: column; gap: 6px; }
     }
   </style>
@@ -239,90 +254,93 @@
 
   <div class="wrap">
     <nav>
-      <div class="nav-brand">
-        <a class="nav-name" href="index.html">Jessica Weitzman</a>
-        <p class="nav-subtitle">Design leader building exceptional products, teams and experiences.</p>
-      </div>
+      <a class="nav-name" href="index.html">Jessica Weitzman</a>
       <div class="nav-links">
         <a href="Jessica_Weitzman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
       </div>
     </nav>
 
-    <div class="intro">
-      <p>I bring together product design, content strategy and AI to solve complex problems and create experiences people love.</p>
-      <p>Over 15 years, I've built and led design teams and shaped products at Meta, Wix, HoneyBook and monday.com — spanning global consumer platforms, B2B SaaS, financial products and emerging AI experiences.</p>
-      <p>My work sits at the intersection of product strategy, design craft and technology. I believe great design leadership means setting a clear direction, raising the quality bar and empowering teams to turn ambitious ideas into meaningful customer experiences.</p>
-      <p>Currently: Senior Product Design Lead at monday.com, exploring and building agentic product experiences.</p>
-    </div>
+    <header class="intro">
+      <h1>Jessica Weitzman</h1>
+      <p class="intro-sub">Design leader building exceptional products, teams and experiences.</p>
+      <div class="intro-body">
+        <p>I bring together product design, content strategy and AI to solve complex problems and create experiences people love.</p>
+        <p>Over 15 years, I've built and led design teams and shaped products at Meta, Wix, HoneyBook and monday.com — spanning global consumer platforms, B2B SaaS, financial products and emerging AI experiences.</p>
+        <p>My work sits at the intersection of product strategy, design craft and technology. I believe great design leadership means setting a clear direction, raising the quality bar and empowering teams to turn ambitious ideas into meaningful customer experiences.</p>
+        <p>Currently: Senior Product Design Lead at monday.com, exploring and building agentic product experiences.</p>
+      </div>
+    </header>
 
     <a class="featured" href="project-wix.html">
-      <p class="featured-label">Featured case study</p>
-      <div class="featured-visual">
-        <img src="wix_cover.png" alt="Wix business templates across real estate, events, tech and more"/>
+      <div class="featured-info">
+        <p class="featured-label">Featured case study</p>
+        <h2>Building a template ecosystem that drives business growth</h2>
+        <p class="featured-copy">How we evolved Wix's business templates into a scalable product category, combining visual quality, customer needs and commercial opportunity.</p>
+        <span class="featured-cta">View case study →</span>
       </div>
-      <h2>Building a template ecosystem that drives business growth</h2>
-      <p>How we evolved Wix's business templates into a scalable product category, combining visual quality, customer needs and commercial opportunity.</p>
-      <span class="featured-cta">View case study →</span>
+      <div class="featured-visual">
+        <img src="wix_library_consultant.jpg" alt="Wix consultant template gallery"/>
+        <img src="wix_library_marketing.jpg" alt="Wix marketing and advertising template gallery"/>
+        <img src="wix_events_sections.jpg" alt="Wix Events section layouts"/>
+      </div>
     </a>
 
     <p class="list-heading">Selected work</p>
     <div class="project-list">
 
       <a class="project-row" href="project-wix.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[01]</span>
+        <span class="row-num">01</span>
         <span class="row-title">Wix: Business Templates</span>
-        <span class="row-tags">[Design Direction, Content Strategy]</span>
+        <span class="row-tags">Design Direction, Content Strategy</span>
+      </a>
+
+      <a class="project-row" href="project-design-to-building.html">
+        <span class="row-num">02</span>
+        <span class="row-title">From design to building</span>
+        <span class="row-tags">AI, Product Design</span>
       </a>
 
       <a class="project-row" href="project-honeybook-ai.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[02]</span>
+        <span class="row-num">03</span>
         <span class="row-title">HoneyBook: AI Onboarding Assistant</span>
-        <span class="row-tags">[Product Design, AI]</span>
+        <span class="row-tags">Product Design, AI</span>
       </a>
 
       <a class="project-row" href="project-honeybook-improvements.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[03]</span>
+        <span class="row-num">04</span>
         <span class="row-title">HoneyBook: Onboarding Optimizations</span>
-        <span class="row-tags">[Product Design, Growth]</span>
+        <span class="row-tags">Product Design, Growth</span>
       </a>
 
       <a class="project-row" href="project-honeybook-messaging.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[04]</span>
+        <span class="row-num">05</span>
         <span class="row-title">HoneyBook: Homepage Messaging</span>
-        <span class="row-tags">[Marketing Design, Brand Strategy]</span>
+        <span class="row-tags">Marketing Design, Brand Strategy</span>
       </a>
 
       <a class="project-row" href="project-novi.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[05]</span>
+        <span class="row-num">06</span>
         <span class="row-title">Meta: Novi Care</span>
-        <span class="row-tags">[Content Design, UX Strategy]</span>
+        <span class="row-tags">Content Design, UX Strategy</span>
       </a>
 
       <a class="project-row" href="project-fblite.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[06]</span>
+        <span class="row-num">07</span>
         <span class="row-title">Meta: Facebook Lite</span>
-        <span class="row-tags">[Content Design, Product Strategy]</span>
+        <span class="row-tags">Content Design, Product Strategy</span>
       </a>
 
       <a class="project-row" href="project-allscout.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[07]</span>
+        <span class="row-num">08</span>
         <span class="row-title">AllScout: Landing Page</span>
-        <span class="row-tags">[Product Design, AI]</span>
+        <span class="row-tags">Product Design, AI</span>
       </a>
 
       <a class="project-row" href="project-brazil.html">
-        <span class="row-icon"><svg viewBox="0 0 54 38" width="54" height="38" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="27" cy="19" rx="25" ry="17.5" stroke="#1e1b18" stroke-width="2.2" fill="none"/><line x1="7" y1="19" x2="42" y2="19" stroke="#1e1b18" stroke-width="2"/><polyline points="36,14 42,19 36,24" stroke="#1e1b18" stroke-width="2" fill="none"/></svg></span>
-        <span class="row-num">[08]</span>
+        <span class="row-num">09</span>
         <span class="row-title">Wix: Localisation</span>
-        <span class="row-tags">[Design Direction, Market Strategy]</span>
+        <span class="row-tags">Design Direction, Market Strategy</span>
       </a>
 
     </div>
