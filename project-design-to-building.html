@@ -139,8 +139,11 @@
     .visual {
       margin: 0 0 48px;
       border: 1px solid #d8d3ca;
-      background: #e4dfd6;
+      background: #0b0e14;
       overflow: hidden;
+    }
+    .visual.light {
+      background: #e4dfd6;
     }
     .visual img {
       width: 100%;
@@ -153,6 +156,15 @@
       color: #5a5650;
       background: #e8e3da;
       border-top: 1px solid #d8d3ca;
+    }
+
+    .visual-stack {
+      display: grid;
+      gap: 20px;
+      margin: 0 0 48px;
+    }
+    .visual-stack .visual {
+      margin: 0;
     }
 
     .block {
@@ -245,6 +257,7 @@
     <nav>
       <a class="nav-name" href="index.html">Jessica Weitzman</a>
       <div class="nav-links">
+        <a href="about.html">About</a>
         <a href="Jessica_Weitzman_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="mailto:jlweitzman86@gmail.com">jlweitzman86@gmail.com</a>
       </div>
@@ -271,7 +284,7 @@
         <h3 class="mini-title">Building beyond the canvas</h3>
         <p class="mini-sub">Using a live monday.com sandbox to explore, experiment and rethink product experiences</p>
 
-        <figure class="visual">
+        <figure class="visual light">
           <img src="sidekick_sandbox.png" alt="monday.com Sidekick sandbox with AI prompt bar, action shortcuts and suggested starters"/>
           <figcaption>Sidekick — a sandbox environment for exploring agents, boards, research, analysis and generative workflows in one place.</figcaption>
         </figure>
@@ -303,6 +316,34 @@
         </div>
       </article>
 
+      <article class="mini" style="margin-top: 72px;">
+        <h3 class="mini-title">AI Builder’s Month — Builders 2.0</h3>
+        <p class="mini-sub">Designing and building the full website for monday.com’s AI Builder’s Month — a live programme that helped teams level up with agents, quests and shared progress</p>
+
+        <div class="visual-stack">
+          <figure class="visual">
+            <img src="builder_selected/03_builders_home.png" alt="Builders 2.0 home — programme overview, agenda and team progress sidebar"/>
+            <figcaption>Home — the front door for AI Builder’s Month: mission, weekly focus and a live view of team progress.</figcaption>
+          </figure>
+          <figure class="visual">
+            <img src="builder_selected/02_builders_progress.png" alt="Builders 2.0 overview with agent spotlight, quests and leaderboard"/>
+            <figcaption>Progress — agent spotlight, quests and leaderboard, designed to make building with AI feel social, visible and motivating.</figcaption>
+          </figure>
+        </div>
+
+        <div class="block">
+          <h3>Shipping the whole experience</h3>
+          <p>For AI Builder’s Month I created the Builders 2.0 website end to end — from structure and visual language to the live product teams used week by week.</p>
+          <p>The site wasn’t a brochure. It was the operating system for the programme: agenda, agents, quests, leaderboard and insights, all in one place so teams could see where they stood and what to do next.</p>
+        </div>
+
+        <div class="block">
+          <h3>Design that makes building contagious</h3>
+          <p>The experience blends product design with a bit of gamecraft — levels, XP, next quests and agent personalities — so experimenting with AI feels approachable and competitive in a healthy way.</p>
+          <p>Working this way is the point of the case study: I didn’t stop at screens. I designed and built a working site that thousands of people could move through during the month.</p>
+        </div>
+      </article>
+
       <div class="culture">
         <h2>Building an AI-first design culture</h2>
         <div class="prose">
@@ -321,7 +362,7 @@
       </a>
       <a href="project-honeybook-setup.html" class="next">
         <span class="nav-dir">Next →</span>
-        <span class="nav-title">HoneyBook: Setup Guide</span>
+        <span class="nav-title">HoneyBook: Rebuilding onboarding with AI</span>
       </a>
     </div>
 
